@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Ti ❤</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Pacifico&family=Lobster&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #fff5f5;
+            perspective: 1000px;
+            overflow: hidden;
+        }
+        .gift-box {
+            position: relative;
+            width: 320px;
+            height: 420px;
+            transform-style: preserve-3d;
+            transition: all 0.5s ease;
+            cursor: pointer;
+            z-index: 1;
+        }
+        .gift-box:hover {
+            transform: rotateY(10deg) rotateX(10deg);
+        }
+        .box {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #ffb6c1, #ffccd5);
+            border-radius: 15px;
+            box-shadow: 0 15px 30px rgba(255, 105, 180, 0.3);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+            box-sizing: border-box;
+            transform-style: preserve-3d;
+            transition: all 0.5s ease;
+            backface-visibility: hidden;
+            border: 2px solid #ffebee;
+        }
+        .box-front {
+            z-index: 2;
+        }
+        .box-back {
+            transform: rotateY(180deg);
+            background: linear-gradient(135deg, #ffccd5, #ffebee);
+            display: none;
+        }
+        .gift-box.open .box-front {
+            transform: rotateY(180deg);
+            display: none;
+        }
+        .gift-box.open .box-back {
+            display: flex;
+            transform: rotateY(0deg);
+        }
+        .ribbon {
+            position: absolute;
+            width: 100%;
+            height: 50px;
+            background-color: #fff;
+            top: 20px;
+            left: 0;
+            box-shadow: 0 2px 10px rgba(255, 182, 193, 0.3);
+        }
+        .bow {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70px;
+            height: 70px;
+            background-color: #fff;
+            border-radius: 50%;
+            z-index: 3;
+        }
+        .bow:before, .bow:after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background-color: #fff;
+            border-radius: 50%;
+        }
+        .bow:before {
+            top: -25px;
+            left: -25px;
+        }
+        .bow:after {
+            top: -25px;
+            right: -25px;
+        }
+        .handwriting {
+            font-family: 'Dancing Script', cursive;
+            font-size: 42px;
+            color: #d23669;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            text-align: center;
+            line-height: 1.2;
+        }
+        p {
+            font-family: 'Pacifico', cursive;
+            color: #555;
+            text-align: center;
+            margin: 12px 0;
+            line-height: 1.6;
+            font-size: 18px;
+        }
+        .heart {
+            color: #ff4757;
+            font-size: 28px;
+            animation: beat 1s infinite alternate;
+            display: inline-block;
+            margin: 0 5px;
+        }
+        @keyframes beat {
+            to { transform: scale(1.3); }
+        }
+        button {
+            background-color: #fff;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            color: #ff6b8b;
+            font-family: 'Pacifico', cursive;
+            font-size: 18px;
+            font-weight: normal;
+            cursor: pointer;
+            margin-top: 20px;
+            box-shadow: 0 4px 8px rgba(255, 105, 180, 0.2);
+            transition: all 0.3s ease;
+        }
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(255, 105, 180, 0.3);
+            background-color: #ffebee;
+        }
+        .sparkles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 10;
+            overflow: hidden;
+            display: none;
+        }
+        .sparkle {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            background-color: #fff;
+            border-radius: 50%;
+            opacity: 0;
+            animation: sparkle 2s ease-out infinite;
+        }
+        @keyframes sparkle {
+            0% { transform: scale(0); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: scale(1.5); opacity: 0; }
+        }
+        .music-control {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #ffebee;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 100;
+        }
+        .music-control i {
+            color: #d23669;
+            font-size: 24px;
+        }
+        
+        /* NUEVO DISEÑO ELEGANTE PARA EL MENSAJE DE SAN VALENTÍN */
+        .valentine-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(255, 240, 245, 0.95), rgba(255, 228, 225, 0.98));
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.8s ease;
+        }
+        
+        .valentine-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .valentine-card {
+            position: relative;
+            width: 90%;
+            max-width: 700px;
+            min-height: 500px;
+            background: linear-gradient(145deg, #ffffff, #fffafa);
+            border-radius: 25px;
+            padding: 60px 40px;
+            box-shadow: 
+                0 25px 50px rgba(255, 105, 180, 0.15),
+                0 0 0 15px #ffebee,
+                0 0 0 25px rgba(255, 182, 193, 0.1);
+            transform: scale(0.7) translateY(100px);
+            transition: all 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-align: center;
+            overflow: hidden;
+        }
+        
+        .valentine-overlay.active .valentine-card {
+            transform: scale(1) translateY(0);
+        }
+        
+        /* Marco decorativo */
+        .valentine-card:before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            bottom: 20px;
+            border: 2px dashed #ffb6c1;
+            border-radius: 15px;
+            pointer-events: none;
+        }
+        
+        /* Flores decorativas en las esquinas */
+        .corner-flower {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            opacity: 0.7;
+        }
+        
+        .corner-flower.tl {
+            top: -10px;
+            left: -10px;
+            transform: rotate(45deg);
+        }
+        
+        .corner-flower.tr {
+            top: -10px;
+            right: -10px;
+            transform: rotate(-45deg);
+        }
+        
+        .corner-flower.bl {
+            bottom: -10px;
+            left: -10px;
+            transform: rotate(-45deg);
+        }
+        
+        .corner-flower.br {
+            bottom: -10px;
+            right: -10px;
+            transform: rotate(45deg);
+        }
+        
+        .flower-heart {
+            position: absolute;
+            font-size: 24px;
+            color: #ff6b8b;
+            animation: flowerFloat 4s infinite ease-in-out;
+        }
+        
+        @keyframes flowerFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(10deg); }
+        }
+        
+        .valentine-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 72px;
+            font-weight: 900;
+            color: #d23669;
+            margin: 30px 0;
+            line-height: 1.1;
+            text-shadow: 
+                3px 3px 0 #ffebee,
+                6px 6px 0 rgba(210, 54, 105, 0.1);
+            letter-spacing: -1px;
+        }
+        
+        .valentine-subtitle {
+            font-family: 'Dancing Script', cursive;
+            font-size: 42px;
+            color: #ff6b8b;
+            margin: 20px 0 40px;
+            font-weight: bold;
+        }
+        
+        .heart-container {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            margin: 30px auto;
+        }
+        
+        .main-heart {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 150px;
+            color: #ff4757;
+            animation: pulseHeart 2s infinite ease-in-out;
+            text-shadow: 0 0 30px rgba(255, 71, 87, 0.5);
+            z-index: 2;
+        }
+        
+        .heart-ring {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 180px;
+            height: 180px;
+            border: 3px solid #ffb6c1;
+            border-radius: 50%;
+            animation: rotateRing 20s infinite linear;
+        }
+        
+        .heart-ring:before {
+            content: '❤';
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 24px;
+            color: #ff6b8b;
+        }
+        
+        @keyframes pulseHeart {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.1); }
+        }
+        
+        @keyframes rotateRing {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+        
+        .valentine-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 50px;
+        }
+        
+        .valentine-btn {
+            padding: 20px 50px;
+            font-size: 28px;
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 
+                0 8px 20px rgba(0, 0, 0, 0.15),
+                inset 0 2px 4px rgba(255, 255, 255, 0.5);
+            position: relative;
+            overflow: hidden;
+            min-width: 180px;
+        }
+        
+        .valentine-btn:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.7s;
+        }
+        
+        .valentine-btn:hover:before {
+            left: 100%;
+        }
+        
+        .valentine-yes {
+            background: linear-gradient(145deg, #4CAF50, #66BB6A);
+            color: white;
+            border: 3px solid #2E7D32;
+        }
+        
+        .valentine-yes:hover {
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 
+                0 15px 30px rgba(76, 175, 80, 0.4),
+                inset 0 2px 4px rgba(255, 255, 255, 0.5);
+            background: linear-gradient(145deg, #66BB6A, #4CAF50);
+        }
+        
+        .valentine-no {
+            background: linear-gradient(145deg, #f44336, #ef5350);
+            color: white;
+            border: 3px solid #c62828;
+        }
+        
+        .valentine-no:hover {
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 
+                0 15px 30px rgba(244, 67, 54, 0.4),
+                inset 0 2px 4px rgba(255, 255, 255, 0.5);
+            background: linear-gradient(145deg, #ef5350, #f44336);
+        }
+        
+        .valentine-close {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            background: #ffebee;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            font-size: 30px;
+            color: #d23669;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            z-index: 10;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .valentine-close:hover {
+            transform: rotate(90deg) scale(1.1);
+            background: #ffccd5;
+            color: #ff4757;
+        }
+        
+        /* Efecto de confeti */
+        .confetti {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1001;
+            display: none;
+        }
+        
+        .confetti-piece {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            opacity: 0;
+            border-radius: 50%;
+        }
+        
+        /* Corazones flotantes en el fondo */
+        .floating-hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .floating-heart {
+            position: absolute;
+            font-size: 24px;
+            opacity: 0.2;
+            animation: floatUp 20s infinite linear;
+            color: #ff6b8b;
+        }
+        
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.3;
+            }
+            90% {
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Estrellas brillantes */
+        .twinkling-stars {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+        
+        .star {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background-color: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite ease-in-out;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.5); }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="gift-box" onclick="this.classList.toggle('open'); createSparkles()">
+        <div class="box box-front">
+            <div class="ribbon"></div>
+            <div class="bow"></div>
+            <h1 style="font-family: 'Pacifico', cursive; color: #d23669;">¡Para Ti, Mi Amor!</h1>
+            <p>Toca este regalo con cariño</p>
+            <span class="heart">❤</span>
+        </div>
+        <div class="box box-back">
+            <div class="handwriting">Te Amo</div>
+            <p>Quería recordarte lo mucho que brillas en mi vida</p>
+            <p>que eres mi refugio, mi calma, mi lugar favorito siempre,</p>
+            <p>tus abrazos son hogar y tus palabras abrigo para mi <span class="heart">❤</span></p>
+            <button onclick="showValentineMessage()">Abrázame Fuerte</button>
+        </div>
+        <div class="sparkles" id="sparkles"></div>
+    </div>
+
+    <!-- NUEVO DISEÑO ELEGANTE PARA SAN VALENTÍN -->
+    <div class="valentine-overlay" id="valentineOverlay">
+        <div class="floating-hearts" id="floatingHearts"></div>
+        <div class="twinkling-stars" id="twinklingStars"></div>
+        
+        <div class="valentine-card">
+            <button class="valentine-close" onclick="closeValentineMessage()">&times;</button>
+            
+            <!-- Flores decorativas en las esquinas -->
+            <div class="corner-flower tl" id="flowerTL"></div>
+            <div class="corner-flower tr" id="flowerTR"></div>
+            <div class="corner-flower bl" id="flowerBL"></div>
+            <div class="corner-flower br" id="flowerBR"></div>
+            
+            <h1 class="valentine-title">¿QUIERES SER MI VALENTÍN?</h1>
+            <p class="valentine-subtitle">Para siempre en mi corazón</p>
+            
+            <div class="heart-container">
+                <div class="heart-ring"></div>
+                <div class="main-heart">❤</div>
+            </div>
+            
+            <div class="valentine-buttons">
+                <button class="valentine-btn valentine-yes" onclick="answerYes()">¡SÍ!</button>
+                <button class="valentine-btn valentine-no" onclick="answerNo()">NO</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Confeti para cuando diga SÍ -->
+    <div class="confetti" id="confetti"></div>
+
+    <div class="music-control" onclick="toggleMusic()">
+        <i class="fas fa-music"></i>
+    </div>
+
+    <audio id="bgMusic" loop>
+        <source src="audio/romantic-music.mp3" type="audio/mpeg">
+        Tu navegador no soporta el elemento de audio.
+    </audio>
+    
+    <!-- Sonido para el SÍ -->
+    <audio id="yesSound">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-winning-chimes-2015.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const music = document.getElementById('bgMusic');
+        const yesSound = document.getElementById('yesSound');
+        let isMusicPlaying = false;
+        const valentineOverlay = document.getElementById('valentineOverlay');
+        const confettiContainer = document.getElementById('confetti');
+        const floatingHearts = document.getElementById('floatingHearts');
+        const twinklingStars = document.getElementById('twinklingStars');
+
+        function toggleMusic() {
+            if (isMusicPlaying) {
+                music.pause();
+            } else {
+                music.play();
+            }
+            isMusicPlaying = !isMusicPlaying;
+            updateMusicIcon();
+        }
+
+        function updateMusicIcon() {
+            const icon = document.querySelector('.music-control i');
+            icon.className = isMusicPlaying ? 'fas fa-pause' : 'fas fa-music';
+        }
+
+        function createSparkles() {
+            const sparklesContainer = document.getElementById('sparkles');
+            sparklesContainer.style.display = 'block';
+            sparklesContainer.innerHTML = '';
+            
+            for (let i = 0; i < 30; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.classList.add('sparkle');
+                sparkle.style.left = `${Math.random() * 100}%`;
+                sparkle.style.top = `${Math.random() * 100}%`;
+                sparkle.style.animationDelay = `${Math.random() * 2}s`;
+                sparkle.style.backgroundColor = `hsl(${Math.random() * 60 + 330}, 100%, 75%)`;
+                sparklesContainer.appendChild(sparkle);
+            }
+            
+            setTimeout(() => {
+                sparklesContainer.style.display = 'none';
+            }, 2000);
+        }
+        
+        function showValentineMessage() {
+            valentineOverlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            createSparkles();
+            createFloatingHearts();
+            createStars();
+            createCornerFlowers();
+        }
+        
+        function closeValentineMessage() {
+            valentineOverlay.classList.remove('active');
+            document.body.style.overflow = 'auto';
+            createSparkles();
+        }
+        
+        function createFloatingHearts() {
+            floatingHearts.innerHTML = '';
+            for (let i = 0; i < 25; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('floating-heart');
+                heart.innerHTML = '❤';
+                heart.style.left = `${Math.random() * 100}%`;
+                heart.style.animationDelay = `${Math.random() * 20}s`;
+                heart.style.fontSize = `${Math.random() * 20 + 15}px`;
+                heart.style.color = `hsl(${Math.random() * 30 + 330}, 100%, 70%)`;
+                floatingHearts.appendChild(heart);
+            }
+        }
+        
+        function createStars() {
+            twinklingStars.innerHTML = '';
+            for (let i = 0; i < 50; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                star.style.left = `${Math.random() * 100}%`;
+                star.style.top = `${Math.random() * 100}%`;
+                star.style.animationDelay = `${Math.random() * 3}s`;
+                star.style.animationDuration = `${Math.random() * 2 + 2}s`;
+                twinklingStars.appendChild(star);
+            }
+        }
+        
+        function createCornerFlowers() {
+            const corners = ['tl', 'tr', 'bl', 'br'];
+            corners.forEach(corner => {
+                const flowerContainer = document.getElementById(`flower${corner.toUpperCase()}`);
+                if (flowerContainer) {
+                    flowerContainer.innerHTML = '';
+                    for (let i = 0; i < 8; i++) {
+                        const heart = document.createElement('div');
+                        heart.classList.add('flower-heart');
+                        heart.innerHTML = '❤';
+                        heart.style.left = `${Math.random() * 100}%`;
+                        heart.style.top = `${Math.random() * 100}%`;
+                        heart.style.animationDelay = `${Math.random() * 4}s`;
+                        heart.style.fontSize = `${Math.random() * 10 + 15}px`;
+                        flowerContainer.appendChild(heart);
+                    }
+                }
+            });
+        }
+        
+        function createConfetti() {
+            confettiContainer.style.display = 'block';
+            confettiContainer.innerHTML = '';
+            
+            const colors = ['#ff4d6d', '#ff758c', '#ffebee', '#4CAF50', '#2196F3', '#FFC107', '#9C27B0', '#FF9800'];
+            
+            for (let i = 0; i < 200; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti-piece');
+                confetti.style.left = `${Math.random() * 100}%`;
+                confetti.style.top = `${Math.random() * 100}%`;
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+                confetti.style.width = `${Math.random() * 12 + 8}px`;
+                confetti.style.height = `${Math.random() * 12 + 8}px`;
+                confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                
+                // Animación
+                confetti.animate([
+                    { 
+                        transform: `translateY(-100vh) rotate(0deg)`, 
+                        opacity: 1 
+                    },
+                    { 
+                        transform: `translateY(100vh) rotate(${Math.random() * 720}deg)`, 
+                        opacity: 0 
+                    }
+                ], {
+                    duration: Math.random() * 3000 + 2000,
+                    easing: 'cubic-bezier(0.215, 0.610, 0.355, 1)'
+                });
+                
+                confettiContainer.appendChild(confetti);
+            }
+            
+            setTimeout(() => {
+                confettiContainer.style.display = 'none';
+            }, 5000);
+        }
+        
+        function answerYes() {
+            // Reproducir sonido de celebración
+            yesSound.play();
+            
+            // Mostrar confeti
+            createConfetti();
+            
+            // Cambiar el texto del mensaje
+            const valentineTitle = document.querySelector('.valentine-title');
+            const valentineSubtitle = document.querySelector('.valentine-subtitle');
+            const buttons = document.querySelector('.valentine-buttons');
+            const mainHeart = document.querySelector('.main-heart');
+            
+            valentineTitle.textContent = '¡SÍ ACEPTO! 💖';
+            valentineTitle.style.color = '#4CAF50';
+            valentineTitle.style.textShadow = '3px 3px 0 #e8f5e9, 6px 6px 0 rgba(76, 175, 80, 0.1)';
+            
+            valentineSubtitle.textContent = '¡Eres mi mejor regalo!';
+            valentineSubtitle.style.color = '#4CAF50';
+            valentineSubtitle.style.fontSize = '48px';
+            
+            // Cambiar el corazón
+            mainHeart.style.color = '#4CAF50';
+            mainHeart.style.textShadow = '0 0 40px rgba(76, 175, 80, 0.7)';
+            mainHeart.style.animation = 'pulseHeart 1s infinite ease-in-out';
+            
+            // Ocultar botones
+            buttons.style.opacity = '0';
+            buttons.style.transform = 'scale(0.8)';
+            buttons.style.transition = 'all 0.5s ease';
+            
+            setTimeout(() => {
+                buttons.style.display = 'none';
+            }, 500);
+            
+            // Mostrar mensaje especial después de 3 segundos
+            setTimeout(() => {
+                closeValentineMessage();
+                alert("¡FELIZ DÍA DEL AMOR Y LA AMISTAD, MI VALENTÍN! 💕\n\nPrometo amarte, respetarte y hacerte feliz cada día.\nEres la razón de mi sonrisa y el sueño de mi vida.\nTe amo infinitamente.");
+            }, 3000);
+        }
+        
+        function answerNo() {
+            const noBtn = document.querySelector('.valentine-no');
+            const yesBtn = document.querySelector('.valentine-yes');
+            
+            // Obtener posiciones límite
+            const card = document.querySelector('.valentine-card');
+            const cardRect = card.getBoundingClientRect();
+            
+            // Calcular límites dentro de la tarjeta
+            const maxX = cardRect.width - noBtn.offsetWidth - 40;
+            const maxY = cardRect.height - noBtn.offsetHeight - 40;
+            
+            // Mover el botón NO a una posición aleatoria dentro de la tarjeta
+            noBtn.style.position = 'absolute';
+            noBtn.style.left = `${Math.random() * maxX}px`;
+            noBtn.style.top = `${Math.random() * maxY}px`;
+            
+            // Hacer el botón SÍ más grande
+            yesBtn.style.transform = 'scale(1.2)';
+            yesBtn.style.transition = 'transform 0.3s ease';
+            
+            // Cambiar texto del botón NO aleatoriamente
+            const texts = ['¿Seguro? 😢', 'Piénsalo bien 💭', '¡Por favor! 🙏', 'Te amo mucho ❤️', '¿En serio? 🥺'];
+            noBtn.textContent = texts[Math.floor(Math.random() * texts.length)];
+            
+            // Cambiar color temporalmente
+            noBtn.style.background = 'linear-gradient(145deg, #9e9e9e, #757575)';
+            setTimeout(() => {
+                noBtn.style.background = 'linear-gradient(145deg, #f44336, #ef5350)';
+            }, 500);
+        }
+
+        // Cerrar el mensaje al hacer clic fuera de él
+        valentineOverlay.addEventListener('click', function(event) {
+            if (event.target === valentineOverlay) {
+                closeValentineMessage();
+            }
+        });
+
+        // Reproducir música automáticamente
+        document.addEventListener('click', function() {
+            if (!isMusicPlaying) {
+                music.play();
+                isMusicPlaying = true;
+                updateMusicIcon();
+            }
+        }, { once: true });
+        
+        // Crear efectos al cargar la página
+        window.addEventListener('load', () => {
+            createFloatingHearts();
+            createStars();
+            createCornerFlowers();
+        });
+    </script>
+</body>
+</html>
